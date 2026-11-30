@@ -8,25 +8,48 @@ public class EnemyPatrol : MonoBehaviour
     public Transform pointB;
     public float speed = 2f;
     private Transform currentPoint;
+    private Animator animator;
+
+
+    public bool takingDamage = false;
+    public bool isDead = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         currentPoint = pointA.transform;
+        animator = GetComponent<Animator>();
     }
 
 
     void Update()
     {
         Vector2 point = currentPoint.position - transform.position;
-        if(currentPoint == pointB) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
-        else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        if (!takingDamage)
+        {
+            if(currentPoint == pointB) rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
+            else rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
 
-        if (Vector2.Distance(transform.position, currentPoint.position) < 0.5f)
+        if (isDead) Destroy(gameObject);
+
+        if (Mathf.Abs(transform.position.x - currentPoint.position.x) < 0.5f)
         {
             if (currentPoint == pointB) currentPoint = pointA;
             else currentPoint = pointB;
         }
+        if (rb.linearVelocity.x < 0) sprite.flipX = true;
+        else if (rb.linearVelocity.x > 0) sprite.flipX = false;
     }
+
+    public void GotHit()
+    {
+        animator.Play("SlimeGreenDeath");
+    }
+
 }

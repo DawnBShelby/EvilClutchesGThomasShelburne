@@ -10,6 +10,8 @@ TagManager:
   - Enemy
   - HealthPickup
   - TriplerPickup
+  - Collectable
+  - Coin
   layers:
   - Default
   - TransparentFX
@@ -18,7 +20,7 @@ TagManager:
   - Water
   - UI
   - Ground
-  - 
+  - Platform
   - 
   - 
   - 
