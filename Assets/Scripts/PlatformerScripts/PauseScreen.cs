@@ -12,7 +12,7 @@ public class PauseScreen : MonoBehaviour
         instance = this;
     }
 
-    private void Update()
+    private void Update() //This allows the player to pause the game with Escape and exit the pause sceen also with escape
     {
         if (Time.timeScale == 1 && Input.GetKeyDown(KeyCode.Escape))
         {
@@ -24,24 +24,24 @@ public class PauseScreen : MonoBehaviour
         }
     }
 
-    public void OpenPauseScreen() // This funtion ends the game and allows for the "Restart" Button to appear
+    public void OpenPauseScreen() // This pauses the game and makes the continue and restart buttons appear
     {
         Time.timeScale = 0;
         tryAgainButton.SetActive(true);
         continueButton.SetActive(true);
     }
-
-    public void RestartGame() // This code restarts the scene
-    {
-        Time.timeScale = 1;
-        SceneManager.LoadScene(0);
-    }
-
-    public void Continue()
+    public void Continue() //This resumes the game and disables the buttons
     {
         tryAgainButton.SetActive(false);
         continueButton.SetActive(false);
         Time.timeScale = 1;
     }
+
+    public void RestartGame() //This code restarts the scene
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(0);
+    }
+
 
 }

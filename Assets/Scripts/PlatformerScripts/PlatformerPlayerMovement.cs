@@ -75,7 +75,7 @@ public class PlatformerPlayerMovement : MonoBehaviour
 
         else if (rb.linearVelocity.x > 0) isFlipped = false;
 
-        //jumping
+        //Jumping
         animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
         if (isGrounded || onPlatform) animator.SetBool("IsJumping", false);
         else animator.SetBool("IsJumping", true);
@@ -88,13 +88,13 @@ public class PlatformerPlayerMovement : MonoBehaviour
 
         }
 
-        //dashing
+        //Dashing
         if (Input.GetKeyDown(KeyCode.LeftShift) && canDash)
         {
             StartCoroutine(Dash());
         }
 
-        //falling off of the map
+        //Falling off of the map
         if (transform.position.y < -15) DeathScreen.instance.OpenEndScreen();
 
     }
@@ -138,7 +138,7 @@ public class PlatformerPlayerMovement : MonoBehaviour
         canDash = true;
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D collision) //knockback
     {
         if (((collision.gameObject.CompareTag("Ghost")) || (collision.gameObject.CompareTag("Slime"))) && (GetComponentInChildren<Sword>().isAttacking == false))
         {

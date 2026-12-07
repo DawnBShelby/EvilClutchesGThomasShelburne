@@ -68,7 +68,7 @@ public class Sword : MonoBehaviour
         if (timeBetweenAttack <= 0)
         {
             //Normal attack
-            if (((isGrounded) || (onPlatform)) && Input.GetKeyDown(KeyCode.Mouse0))
+            if ((isGrounded || onPlatform) && Input.GetKeyDown(KeyCode.Mouse0))
             {
                 isAttacking = true;
                 hitBox.enabled = true;
@@ -89,8 +89,6 @@ public class Sword : MonoBehaviour
                 GameObject temp = Instantiate(stabSound, transform.position, Quaternion.identity);
                 Destroy(temp, 1.0f);
                 timeBetweenAttack = startTimeBetweenAttack;
-
-
             }
         }
         else
@@ -101,7 +99,7 @@ public class Sword : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D collision)
     {
-        //Moved this bit from the foot collider to here
+        //Moved this bit from the foot collider to here, and made it so that the enemies only die if they are hit with the sword. Jumping on an enemy does not kill it.
         if (collision.gameObject.CompareTag("Ghost") || collision.gameObject.CompareTag("Slime"))
         {
             
@@ -115,7 +113,7 @@ public class Sword : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmosSelected() //This just makes it so that you can see the attack points in the scene manager
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(currentPosition.position, .5f);

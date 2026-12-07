@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Ghost : MonoBehaviour
 {
+    //New enemy, movement works the same as the moving platforms to allow it to move on the y axis.
+    
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
     public Vector2 pos1;

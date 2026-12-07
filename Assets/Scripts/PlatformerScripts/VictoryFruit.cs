@@ -6,7 +6,7 @@ public class VictoryFruit : MonoBehaviour
     public GameObject sfxPlayer;
     public GameObject restartButton;
     public GameObject victoryText;
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision) //When the Player collects the fruit, the game ends
     {
         if (collision.gameObject.CompareTag("Player"))
         {
