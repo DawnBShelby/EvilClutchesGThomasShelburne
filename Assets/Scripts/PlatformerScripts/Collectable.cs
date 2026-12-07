@@ -10,7 +10,8 @@ public class Collectable : MonoBehaviour
         {
             GameObject temp = Instantiate(sfxPlayer, transform.position, Quaternion.identity);
             Destroy(temp, 1.0f);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
+
     }
 }

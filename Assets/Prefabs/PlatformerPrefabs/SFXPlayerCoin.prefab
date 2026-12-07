@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2374133172041344254, guid: 48510097e0a003f418a6df345adc7da5, type: 3}
       propertyPath: m_Name
-      value: SFXPlayer Variant
+      value: SFXPlayerCoin
       objectReference: {fileID: 0}
     - target: {fileID: 8659486830734059112, guid: 48510097e0a003f418a6df345adc7da5, type: 3}
       propertyPath: m_LocalPosition.x

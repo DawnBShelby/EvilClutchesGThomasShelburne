@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f8362f2e6c1680a48adbd2c2944068d8
+guid: 8401a481881881842a40a6dab0aa85b0
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Pixel Operator 8
+  - Microtale
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

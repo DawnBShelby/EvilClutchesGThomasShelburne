@@ -203,3 +203,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56a25dea66f979442a0460f07f02e949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Collectable
+  sfxPlayer: {fileID: 270180933165344526, guid: de8220ba4d2c6a04694505fe5dec6aa7, type: 3}

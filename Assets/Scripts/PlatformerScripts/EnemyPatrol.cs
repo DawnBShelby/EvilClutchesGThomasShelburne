@@ -9,6 +9,8 @@ public class EnemyPatrol : MonoBehaviour
     public float speed = 2f;
     private Transform currentPoint;
     private Animator animator;
+    public GameObject deathSound;
+
 
 
     public bool takingDamage = false;
@@ -16,10 +18,12 @@ public class EnemyPatrol : MonoBehaviour
 
     void Start()
     {
+
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         currentPoint = pointA.transform;
         animator = GetComponent<Animator>();
+ 
     }
 
 
@@ -36,7 +40,7 @@ public class EnemyPatrol : MonoBehaviour
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
 
-        if (isDead) Destroy(gameObject);
+        if (isDead) gameObject.SetActive(false);
 
         if (Mathf.Abs(transform.position.x - currentPoint.position.x) < 0.5f)
         {
@@ -45,10 +49,14 @@ public class EnemyPatrol : MonoBehaviour
         }
         if (rb.linearVelocity.x < 0) sprite.flipX = true;
         else if (rb.linearVelocity.x > 0) sprite.flipX = false;
+
+
     }
 
     public void GotHit()
     {
+        GameObject temp = Instantiate(deathSound, transform.position, Quaternion.identity);
+        Destroy(temp, 1.0f);
         animator.Play("SlimeGreenDeath");
     }
 
